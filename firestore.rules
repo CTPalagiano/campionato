@@ -1,0 +1,69 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signed() { return request.auth != null; }
+    function admin() { return signed() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)); }
+    function myPlayer() {
+      let p = /databases/$(database)/documents/utenti/$(request.auth.uid);
+      return signed() && exists(p) && get(p).data.get('approvato', false) == true
+        ? get(p).data.get('giocatore', '') : '__nessuno__';
+    }
+    function org() { return signed() && exists(/databases/$(database)/documents/organizzatori/$(request.auth.uid)); }
+    function inMatch(m) { return m.a == myPlayer() || m.b == myPlayer(); }
+
+    // Dati pubblici: chiunque legge, solo il Direttore scrive
+    match /config/{id} { allow read: if true; allow write: if admin(); }
+    match /giocatori/{id} { allow read: if true; allow write: if admin(); }
+    match /sponsor/{id} { allow read: if true; allow write: if admin(); }
+
+    // Partite: chiunque legge; i due giocatori aggiornano data e risultato
+    match /partite/{id} {
+      allow read: if true;
+      allow create, delete: if admin();
+      allow update: if admin()
+        || (org() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['data', 'ora', 'campo']))
+        || (inMatch(resource.data)
+        && request.resource.data.a == resource.data.a
+        && request.resource.data.b == resource.data.b
+        && request.resource.data.livello == resource.data.livello
+        && request.resource.data.giornata == resource.data.giornata);
+    }
+
+    // Messaggi e proposte di data: solo chi ha fatto l'accesso
+    match /messaggi/{id} {
+      allow read: if signed();
+      allow create: if admin() || (request.resource.data.autore == myPlayer()
+        && inMatch(get(/databases/$(database)/documents/partite/$(request.resource.data.partita)).data));
+      allow update: if admin() || inMatch(get(/databases/$(database)/documents/partite/$(resource.data.partita)).data);
+      allow delete: if admin();
+    }
+
+    // Preferenze di giorni e orari: le vede chi ha fatto l'accesso, le scrive il giocatore collegato
+    match /preferenze/{pid} {
+      allow read: if signed();
+      allow write: if admin() || (signed()
+        && exists(/databases/$(database)/documents/utenti/$(request.auth.uid))
+        && get(/databases/$(database)/documents/utenti/$(request.auth.uid)).data.get('giocatore', '') == pid);
+    }
+
+    // Registro privato del Direttore
+    match /pagamenti/{id} { allow read, write: if admin(); }
+
+    // Organizzatori partite: li nomina il Direttore
+    match /organizzatori/{uid} { allow read: if signed() && (request.auth.uid == uid || admin()); allow write: if admin(); }
+
+    // Elenco dei Direttori: si modifica solo dalla console Firebase
+    match /admins/{uid} { allow read: if signed() && request.auth.uid == uid; allow write: if false; }
+
+    // Account collegati ai giocatori (con i token delle notifiche)
+    match /utenti/{uid} {
+      allow read: if signed() && (request.auth.uid == uid || admin());
+      allow create: if signed() && request.auth.uid == uid && request.resource.data.get('approvato', false) == false;
+      allow update: if admin() || (request.auth.uid == uid
+        && request.resource.data.get('approvato', false) == resource.data.get('approvato', false)
+        && (resource.data.get('approvato', false) == false
+            || request.resource.data.get('giocatore', null) == resource.data.get('giocatore', null)));
+      allow delete: if admin();
+    }
+  }
+}

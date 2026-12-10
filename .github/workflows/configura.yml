@@ -1,0 +1,29 @@
+name: Configura
+on:
+  workflow_dispatch:
+    inputs:
+      direttore_uid:
+        description: 'Codice utente del Direttore (lo trovi nel Profilo dopo il primo accesso)'
+        required: false
+      dati_prova:
+        description: 'Dati di prova ATP'
+        type: choice
+        options: [niente, carica, cancella]
+        default: niente
+jobs:
+  configura:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: scripts
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund
+      - run: node configura.mjs
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          DIRETTORE_UID: ${{ inputs.direttore_uid }}
+          DATI_PROVA: ${{ inputs.dati_prova }}

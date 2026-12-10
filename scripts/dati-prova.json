@@ -1,0 +1,656 @@
+{
+"giocatori": {
+"patp01": {
+"id": "patp01",
+"nome": "Putignano",
+"livello": "atp",
+"telefono": "",
+"socio": true
+},
+"patp02": {
+"id": "patp02",
+"nome": "Battista Ale",
+"livello": "atp",
+"telefono": "",
+"socio": true
+},
+"patp03": {
+"id": "patp03",
+"nome": "Battista Marianna",
+"livello": "atp",
+"telefono": "",
+"socio": true
+},
+"patp04": {
+"id": "patp04",
+"nome": "Lentini",
+"livello": "atp",
+"telefono": "",
+"socio": true
+},
+"patp05": {
+"id": "patp05",
+"nome": "Chielli",
+"livello": "atp",
+"telefono": "",
+"socio": true
+},
+"patp06": {
+"id": "patp06",
+"nome": "Resta",
+"livello": "atp",
+"telefono": "",
+"socio": true
+},
+"patp07": {
+"id": "patp07",
+"nome": "Agrusti",
+"livello": "atp",
+"telefono": "",
+"socio": true
+},
+"patp08": {
+"id": "patp08",
+"nome": "Pastore",
+"livello": "atp",
+"telefono": "",
+"socio": true
+},
+"patp09": {
+"id": "patp09",
+"nome": "Pontassuglia",
+"livello": "atp",
+"telefono": "",
+"socio": true
+},
+"patp10": {
+"id": "patp10",
+"nome": "Caragnano",
+"livello": "atp",
+"telefono": "",
+"socio": true
+}
+},
+"partite": {
+"matp011": {
+"id": "matp011",
+"livello": "atp",
+"giornata": 1,
+"a": "patp01",
+"b": "patp10",
+"entro": "2027-01-31",
+"set": [
+[
+6,
+3
+],
+[
+6,
+4
+]
+],
+"wo": null,
+"stato": "confermata",
+"data": "2027-01-22",
+"ora": "18:00",
+"campo": "Campo 1",
+"inseritoDa": "patp01",
+"inseritoAt": 1800651600000,
+"confermatoDa": "patp10"
+},
+"matp012": {
+"id": "matp012",
+"livello": "atp",
+"giornata": 1,
+"a": "patp02",
+"b": "patp09",
+"entro": "2027-01-31",
+"set": [
+[
+6,
+4
+],
+[
+3,
+6
+],
+[
+7,
+10
+]
+],
+"wo": null,
+"stato": "confermata",
+"data": "2027-01-24",
+"ora": "10:00",
+"campo": "Campo 2",
+"inseritoDa": "patp09",
+"inseritoAt": 1800824400000,
+"confermatoDa": "patp02"
+},
+"matp013": {
+"id": "matp013",
+"livello": "atp",
+"giornata": 1,
+"a": "patp08",
+"b": "patp03",
+"entro": "2027-01-31",
+"set": [
+[
+7,
+5
+],
+[
+6,
+2
+]
+],
+"wo": null,
+"stato": "da confermare",
+"data": "2027-01-25",
+"ora": "19:30",
+"campo": "Campo 1",
+"inseritoDa": "patp08",
+"inseritoAt": 1800910800000
+},
+"matp014": {
+"id": "matp014",
+"livello": "atp",
+"giornata": 1,
+"a": "patp04",
+"b": "patp07",
+"entro": "2027-01-31",
+"set": [
+[
+6,
+4
+],
+[
+2,
+1
+]
+],
+"wo": null,
+"stato": "interrotta",
+"data": "2027-01-27",
+"ora": "20:00",
+"campo": "Campo 3",
+"inseritoDa": "patp04",
+"inseritoAt": 1801083600000,
+"interrottaAt": 1801085400000
+},
+"matp015": {
+"id": "matp015",
+"livello": "atp",
+"giornata": 1,
+"a": "patp06",
+"b": "patp05",
+"entro": "2027-01-31",
+"set": [],
+"wo": null,
+"stato": "da giocare"
+},
+"matp021": {
+"id": "matp021",
+"livello": "atp",
+"giornata": 2,
+"a": "patp09",
+"b": "patp01",
+"entro": "2027-02-14",
+"set": [],
+"wo": null,
+"stato": "da giocare"
+},
+"matp022": {
+"id": "matp022",
+"livello": "atp",
+"giornata": 2,
+"a": "patp10",
+"b": "patp08",
+"entro": "2027-02-14",
+"set": [],
+"wo": null,
+"stato": "da giocare"
+},
+"matp023": {
+"id": "matp023",
+"livello": "atp",
+"giornata": 2,
+"a": "patp07",
+"b": "patp02",
+"entro": "2027-02-14",
+"set": [],
+"wo": null,
+"stato": "da giocare"
+},
+"matp024": {
+"id": "matp024",
+"livello": "atp",
+"giornata": 2,
+"a": "patp03",
+"b": "patp06",
+"entro": "2027-02-14",
+"set": [],
+"wo": null,
+"stato": "da giocare"
+},
+"matp025": {
+"id": "matp025",
+"livello": "atp",
+"giornata": 2,
+"a": "patp05",
+"b": "patp04",
+"entro": "2027-02-14",
+"set": [],
+"wo": null,
+"stato": "da giocare"
+},
+"matp031": {
+"id": "matp031",
+"livello": "atp",
+"giornata": 3,
+"a": "patp01",
+"b": "patp08",
+"entro": "2027-02-28",
+"set": [],
+"wo": null,
+"stato": "da giocare"
+},
+"matp032": {
+"id": "matp032",
+"livello": "atp",
+"giornata": 3,
+"a": "patp09",
+"b": "patp07",
+"entro": "2027-02-28",
+"set": [],
+"wo": null,
+"stato": "da giocare"
+},
+"matp033": {
+"id": "matp033",
+"livello": "atp",
+"giornata": 3,
+"a": "patp06",
+"b": "patp10",
+"entro": "2027-02-28",
+"set": [],
+"wo": null,
+"stato": "da giocare"
+},
+"matp034": {
+"id": "matp034",
+"livello": "atp",
+"giornata": 3,
+"a": "patp02",
+"b": "patp05",
+"entro": "2027-02-28",
+"set": [],
+"wo": null,
+"stato": "da giocare"
+},
+"matp035": {
+"id": "matp035",
+"livello": "atp",
+"giornata": 3,
+"a": "patp03",
+"b": "patp04",
+"entro": "2027-02-28",
+"set": [],
+"wo": null,
+"stato": "da giocare"
+},
+"matp041": {
+"id": "matp041",
+"livello": "atp",
+"giornata": 4,
+"a": "patp07",
+"b": "patp01",
+"entro": "2027-03-14",
+"set": [],
+"wo": null,
+"stato": "da giocare"
+},
+"matp042": {
+"id": "matp042",
+"livello": "atp",
+"giornata": 4,
+"a": "patp08",
+"b": "patp06",
+"entro": "2027-03-14",
+"set": [],
+"wo": null,
+"stato": "da giocare"
+},
+"matp043": {
+"id": "matp043",
+"livello": "atp",
+"giornata": 4,
+"a": "patp05",
+"b": "patp09",
+"entro": "2027-03-14",
+"set": [],
+"wo": null,
+"stato": "da giocare"
+},
+"matp044": {
+"id": "matp044",
+"livello": "atp",
+"giornata": 4,
+"a": "patp10",
+"b": "patp04",
+"entro": "2027-03-14",
+"set": [],
+"wo": null,
+"stato": "da giocare"
+},
+"matp045": {
+"id": "matp045",
+"livello": "atp",
+"giornata": 4,
+"a": "patp02",
+"b": "patp03",
+"entro": "2027-03-14",
+"set": [],
+"wo": null,
+"stato": "da giocare"
+},
+"matp051": {
+"id": "matp051",
+"livello": "atp",
+"giornata": 5,
+"a": "patp01",
+"b": "patp06",
+"entro": "2027-03-28",
+"set": [],
+"wo": null,
+"stato": "da giocare"
+},
+"matp052": {
+"id": "matp052",
+"livello": "atp",
+"giornata": 5,
+"a": "patp05",
+"b": "patp07",
+"entro": "2027-03-28",
+"set": [],
+"wo": null,
+"stato": "da giocare"
+},
+"matp053": {
+"id": "matp053",
+"livello": "atp",
+"giornata": 5,
+"a": "patp04",
+"b": "patp08",
+"entro": "2027-03-28",
+"set": [],
+"wo": null,
+"stato": "da giocare"
+},
+"matp054": {
+"id": "matp054",
+"livello": "atp",
+"giornata": 5,
+"a": "patp09",
+"b": "patp03",
+"entro": "2027-03-28",
+"set": [],
+"wo": null,
+"stato": "da giocare"
+},
+"matp055": {
+"id": "matp055",
+"livello": "atp",
+"giornata": 5,
+"a": "patp10",
+"b": "patp02",
+"entro": "2027-03-28",
+"set": [],
+"wo": null,
+"stato": "da giocare"
+},
+"matp061": {
+"id": "matp061",
+"livello": "atp",
+"giornata": 6,
+"a": "patp01",
+"b": "patp05",
+"entro": "2027-04-11",
+"set": [],
+"wo": null,
+"stato": "da giocare"
+},
+"matp062": {
+"id": "matp062",
+"livello": "atp",
+"giornata": 6,
+"a": "patp04",
+"b": "patp06",
+"entro": "2027-04-11",
+"set": [],
+"wo": null,
+"stato": "da giocare"
+},
+"matp063": {
+"id": "matp063",
+"livello": "atp",
+"giornata": 6,
+"a": "patp03",
+"b": "patp07",
+"entro": "2027-04-11",
+"set": [],
+"wo": null,
+"stato": "da giocare"
+},
+"matp064": {
+"id": "matp064",
+"livello": "atp",
+"giornata": 6,
+"a": "patp08",
+"b": "patp02",
+"entro": "2027-04-11",
+"set": [],
+"wo": null,
+"stato": "da giocare"
+},
+"matp065": {
+"id": "matp065",
+"livello": "atp",
+"giornata": 6,
+"a": "patp10",
+"b": "patp09",
+"entro": "2027-04-11",
+"set": [],
+"wo": null,
+"stato": "da giocare"
+},
+"matp071": {
+"id": "matp071",
+"livello": "atp",
+"giornata": 7,
+"a": "patp04",
+"b": "patp01",
+"entro": "2027-04-25",
+"set": [],
+"wo": null,
+"stato": "da giocare"
+},
+"matp072": {
+"id": "matp072",
+"livello": "atp",
+"giornata": 7,
+"a": "patp05",
+"b": "patp03",
+"entro": "2027-04-25",
+"set": [],
+"wo": null,
+"stato": "da giocare"
+},
+"matp073": {
+"id": "matp073",
+"livello": "atp",
+"giornata": 7,
+"a": "patp06",
+"b": "patp02",
+"entro": "2027-04-25",
+"set": [],
+"wo": null,
+"stato": "da giocare"
+},
+"matp074": {
+"id": "matp074",
+"livello": "atp",
+"giornata": 7,
+"a": "patp07",
+"b": "patp10",
+"entro": "2027-04-25",
+"set": [],
+"wo": null,
+"stato": "da giocare"
+},
+"matp075": {
+"id": "matp075",
+"livello": "atp",
+"giornata": 7,
+"a": "patp09",
+"b": "patp08",
+"entro": "2027-04-25",
+"set": [],
+"wo": null,
+"stato": "da giocare"
+},
+"matp081": {
+"id": "matp081",
+"livello": "atp",
+"giornata": 8,
+"a": "patp03",
+"b": "patp01",
+"entro": "2027-05-09",
+"set": [],
+"wo": null,
+"stato": "da giocare"
+},
+"matp082": {
+"id": "matp082",
+"livello": "atp",
+"giornata": 8,
+"a": "patp02",
+"b": "patp04",
+"entro": "2027-05-09",
+"set": [],
+"wo": null,
+"stato": "da giocare"
+},
+"matp083": {
+"id": "matp083",
+"livello": "atp",
+"giornata": 8,
+"a": "patp05",
+"b": "patp10",
+"entro": "2027-05-09",
+"set": [],
+"wo": null,
+"stato": "da giocare"
+},
+"matp084": {
+"id": "matp084",
+"livello": "atp",
+"giornata": 8,
+"a": "patp06",
+"b": "patp09",
+"entro": "2027-05-09",
+"set": [],
+"wo": null,
+"stato": "da giocare"
+},
+"matp085": {
+"id": "matp085",
+"livello": "atp",
+"giornata": 8,
+"a": "patp08",
+"b": "patp07",
+"entro": "2027-05-09",
+"set": [],
+"wo": null,
+"stato": "da giocare"
+},
+"matp091": {
+"id": "matp091",
+"livello": "atp",
+"giornata": 9,
+"a": "patp01",
+"b": "patp02",
+"entro": "2027-05-23",
+"set": [],
+"wo": null,
+"stato": "da giocare"
+},
+"matp092": {
+"id": "matp092",
+"livello": "atp",
+"giornata": 9,
+"a": "patp03",
+"b": "patp10",
+"entro": "2027-05-23",
+"set": [],
+"wo": null,
+"stato": "da giocare"
+},
+"matp093": {
+"id": "matp093",
+"livello": "atp",
+"giornata": 9,
+"a": "patp04",
+"b": "patp09",
+"entro": "2027-05-23",
+"set": [],
+"wo": null,
+"stato": "da giocare"
+},
+"matp094": {
+"id": "matp094",
+"livello": "atp",
+"giornata": 9,
+"a": "patp08",
+"b": "patp05",
+"entro": "2027-05-23",
+"set": [],
+"wo": null,
+"stato": "da giocare"
+},
+"matp095": {
+"id": "matp095",
+"livello": "atp",
+"giornata": 9,
+"a": "patp07",
+"b": "patp06",
+"entro": "2027-05-23",
+"set": [],
+"wo": null,
+"stato": "da giocare"
+}
+},
+"messaggi": {
+"csim1": {
+"id": "csim1",
+"partita": "matp015",
+"autore": "patp06",
+"ts": 1800446400000,
+"testo": "",
+"proposta": {
+"data": "2027-01-29",
+"ora": "18:30",
+"campo": "Campo 2"
+}
+},
+"csim2": {
+"id": "csim2",
+"partita": "matp015",
+"autore": "patp06",
+"ts": 1800446460000,
+"testo": "Ciao, ti va venerdì 29 alle 18:30? Le palline le porto io.",
+"proposta": null
+}
+}
+}
