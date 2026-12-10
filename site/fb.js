@@ -70,6 +70,9 @@ if (!C || !C.apiKey || String(C.apiKey).startsWith('INSERISCI')) {
         await au.sendSignInLinkToEmail(auth, email, { url: location.origin + location.pathname, handleCodeInApp: true });
         try { localStorage.setItem('ctp-email', email); } catch (e) {}
       },
+      loginPwd: (e, p) => au.signInWithEmailAndPassword(auth, e, p),
+      register: (e, p) => au.createUserWithEmailAndPassword(auth, e, p),
+      resetPwd: e => au.sendPasswordResetEmail(auth, e, { url: location.origin + location.pathname + '#profilo' }),
       logout: () => au.signOut(auth),
       pushState: () => {
         if (!('Notification' in self) || !messaging) return isIOS && !standalone() ? 'ios' : 'no';

@@ -275,7 +275,13 @@ async function savePref(id){const d={id,giorni:GG.filter(g=>document.querySelect
 function vProf(){
  const p=pl(S.me),opts=[...S.players].sort((a,b)=>a.nome.localeCompare(b.nome)).map(x=>`<option value="${esc(x.id)}"${x.id===(S.me||S.req)?' selected':''}>${esc(x.nome)} (${esc(lvName(x.livello))})</option>`).join('');
  let h='<h2>Profilo</h2>';
- if(S.live&&!S.uid)return h+`<div class="box"><p style="margin-top:0">Tutti possono vedere classifiche e calendario. Per inserire risultati, proporre date e ricevere i promemoria sul telefono, accedi.</p><div class="row"><button class="b" id="lgG">Accedi con Google</button></div><label for="lgE">Oppure ricevi un link di accesso via email</label><div class="row"><input id="lgE" type="email" autocomplete="email" placeholder="nome@esempio.it"><button class="b alt" id="lgL" style="flex:0 0 auto">Invia link</button></div></div>`;
+ if(S.live&&!S.uid)return h+`<div class="box"><p style="margin-top:0">Tutti possono vedere classifiche e calendario. Per inserire risultati, proporre date e ricevere i promemoria sul telefono, accedi.</p>
+ <form id="pwForm" autocomplete="on"><label for="pwE">Email</label><input id="pwE" type="email" autocomplete="username" inputmode="email" placeholder="nome@esempio.it" required>
+ <label for="pwP">Password (almeno 6 caratteri)</label><input id="pwP" type="password" autocomplete="current-password" minlength="6" required>
+ <div class="row" style="margin-top:12px"><button class="b" id="pwIn" type="submit">Entra</button><button class="b y" id="pwReg" type="button">Registrati</button></div></form>
+ <p style="margin:10px 0 0"><a href="#profilo" id="pwFor">Password dimenticata?</a></p>
+ <p class="note" style="margin:16px 0 6px">La prima volta premi <b>Registrati</b>; le volte successive <b>Entra</b>. Oppure:</p><button class="b alt" id="lgG">Accedi con Google</button>
+ <details style="margin-top:10px"><summary class="note">Ricevi un link di accesso via email</summary><div class="row" style="margin-top:8px"><input id="lgE" type="email" autocomplete="email" placeholder="nome@esempio.it"><button class="b alt" id="lgL" style="flex:0 0 auto">Invia link</button></div></details></div>`;
  if(S.live){
   h+=`<p class="note">Accesso come ${esc(S.user?.email||S.user?.displayName||'utente')} · <a href="#profilo" id="lgO">Esci</a></p>`;
   if(S.req&&!S.approved&&!S.admin)h+=`<div class="banner">Hai chiesto di essere <b>${esc(nm(S.req))}</b>. Il Direttore deve approvare la richiesta, poi potrai inserire i risultati.</div>`;
@@ -436,9 +442,10 @@ document.addEventListener('click',e=>{
  if(t.dataset.sd){const x=S.sponsors.find(y=>y.id===t.dataset.sd);open(`<h2 style="font-size:26px">Togliere ${esc(x.nome)}?</h2><div class="row"><button class="b red" id="sd_ok" data-id="${esc(x.id)}">Elimina</button><button class="b alt" id="m_x">Annulla</button></div>`);return}
  if(t.dataset.acc){accept(t.dataset.acc);return}
  if(t.dataset.pd){const p=pl(t.dataset.pd);open(`<h2 style="font-size:26px">Eliminare ${esc(p.nome)}?</h2><p>Le sue partite restano in calendario ma mostreranno un nome vuoto.</p><div class="row"><button class="b red" id="pd_ok" data-id="${esc(p.id)}">Elimina</button><button class="b alt" id="m_x">Annulla</button></div>`);return}
- ({lgG:()=>FB.loginGoogle().catch(e=>{const c=e?.code||'';if(/popup-blocked|popup-closed|cancelled-popup|operation-not-supported/.test(c)){toast('Il browser ha bloccato la finestra di Google: consenti i popup per questo sito, oppure usa il link via email qui sotto.');$('#lgE')?.focus()}else toast('Accesso non riuscito: '+(c||e?.message||''))}),lgL:sendLink,lgO:()=>{FB.logout()},pushOn:enablePush,waCopy:()=>navigator.clipboard.writeText(S.waTxt||'').then(()=>toast('Messaggio copiato.'),()=>toast('Copia non riuscita.')),prSave:()=>savePref(t.dataset.id),addS,m_int:interrupt,m_prop:propose,m_send:send,m_fix:fixDate,m_cont:contest,m_x:close,m_save:()=>saveMatch(false),m_conf:()=>saveMatch(true),m_clr:clearMatch,saveCfg,addP,gen:askGen,g_ok:()=>gen(dlg.gen),sd_ok:()=>{del('sponsor',t.dataset.id);close()},pd_ok:()=>{del('giocatori',t.dataset.id);close()}})[t.id]?.();
+ ({pwReg,lgG:()=>FB.loginGoogle().catch(e=>{const c=e?.code||'';if(/popup-blocked|popup-closed|cancelled-popup|operation-not-supported/.test(c)){toast('Il browser ha bloccato la finestra di Google: consenti i popup per questo sito, oppure usa il link via email qui sotto.');$('#lgE')?.focus()}else toast('Accesso non riuscito: '+(c||e?.message||''))}),lgL:sendLink,lgO:()=>{FB.logout()},pushOn:enablePush,waCopy:()=>navigator.clipboard.writeText(S.waTxt||'').then(()=>toast('Messaggio copiato.'),()=>toast('Copia non riuscita.')),prSave:()=>savePref(t.dataset.id),addS,m_int:interrupt,m_prop:propose,m_send:send,m_fix:fixDate,m_cont:contest,m_x:close,m_save:()=>saveMatch(false),m_conf:()=>saveMatch(true),m_clr:clearMatch,saveCfg,addP,gen:askGen,g_ok:()=>gen(dlg.gen),sd_ok:()=>{del('sponsor',t.dataset.id);close()},pd_ok:()=>{del('giocatori',t.dataset.id);close()}})[t.id]?.();
 });
-document.addEventListener('click',e=>{if(e.target.id==='lgO'){e.preventDefault();FB.logout()}});
+document.addEventListener('click',e=>{if(e.target.id==='lgO'){e.preventDefault();FB.logout()}if(e.target.id==='pwFor'){e.preventDefault();pwFor()}});
+document.addEventListener('submit',e=>{if(e.target.id==='pwForm'){e.preventDefault();pwIn()}});
 document.addEventListener('change',e=>{const t=e.target;if(t.id==='meSel')setMe(t.value);if(t.dataset.cm){const k='circolo-'+t.dataset.cm,y=S.pays.find(x=>x.id===k)||{id:k};save('pagamenti',k,{...y,incassato:t.checked})}if(t.dataset.pf){const y=S.pays.find(x=>x.id===t.dataset.pf)||{id:t.dataset.pf};save('pagamenti',y.id,{...y,fitp:t.value.trim()})}if(t.dataset.pc){const y=S.pays.find(x=>x.id===t.dataset.pc)||{id:t.dataset.pc};save('pagamenti',y.id,{...y,certificato:t.value})}if(t.dataset.spp){const x=S.sponsors.find(y=>y.id===t.dataset.spp);save('sponsor',x.id,{...x,peso:+t.value||1})}if(t.dataset.pv){const y=S.pays.find(x=>x.id===t.dataset.pv)||{id:t.dataset.pv};save('pagamenti',y.id,{...y,versato:+t.value||0})}if(t.dataset.ps){const p=pl(t.dataset.ps);save('giocatori',p.id,{...p,socio:t.value==='1'})}if(t.dataset.pl){const p=pl(t.dataset.pl);save('giocatori',p.id,{...p,livello:t.value})}});
 ov.addEventListener('click',e=>{if(e.target===ov)close()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')close();if(e.key==='Enter'&&e.target.id==='m_t')send()});
@@ -461,8 +468,14 @@ function demo(){
 }
 
 /* ---- accesso e notifiche ---- */
+const ERR={'auth/invalid-credential':'Email o password sbagliate. Se è la prima volta, premi Registrati.','auth/wrong-password':'Password sbagliata.','auth/user-not-found':'Nessun account con questa email: premi Registrati.','auth/email-already-in-use':'Questa email è già registrata: premi Entra.','auth/weak-password':'La password deve avere almeno 6 caratteri.','auth/invalid-email':'Email non valida.','auth/too-many-requests':'Troppi tentativi: riprova tra qualche minuto.','auth/network-request-failed':'Connessione assente: riprova.','auth/operation-not-allowed':'Questo tipo di accesso non è attivo in Firebase.'};
+const errMsg=e=>ERR[e?.code]||('Accesso non riuscito ('+(e?.code||'errore')+').');
+const creds=()=>{const e=$('#pwE').value.trim(),p=$('#pwP').value;if(!/^\S+@\S+\.\S+$/.test(e)){toast('Scrivi la tua email.');return null}if(p.length<6){toast('La password deve avere almeno 6 caratteri.');return null}return[e,p]};
+async function pwIn(){const c=creds();if(!c)return;try{await FB.loginPwd(...c)}catch(e){toast(errMsg(e))}}
+async function pwReg(){const c=creds();if(!c)return;try{await FB.register(...c);toast('Registrazione fatta: ora scegli il tuo nome qui sotto.')}catch(e){toast(errMsg(e))}}
+async function pwFor(){const e=$('#pwE').value.trim();if(!/^\S+@\S+\.\S+$/.test(e)){toast('Scrivi prima la tua email nel campo Email.');$('#pwE').focus();return}try{await FB.resetPwd(e);toast('Ti ho mandato una email per scegliere una nuova password. Controlla anche lo spam.')}catch(x){toast(errMsg(x))}}
 async function sendLink(){const e=$('#lgE').value.trim();if(!/^\S+@\S+\.\S+$/.test(e)){toast('Scrivi un indirizzo email valido.');return}
- try{await FB.sendLink(e);toast('Ti ho mandato un link: aprilo da questo dispositivo.')}catch(x){toast('Invio non riuscito: '+(x?.code||''))}}
+ try{await FB.sendLink(e);toast('Ti ho mandato un link: aprilo da questo dispositivo. Controlla anche lo spam.')}catch(x){toast('Invio non riuscito: '+(x?.code||''))}}
 async function enablePush(){S.push=await FB.enablePush();render();if(S.push==='on')toast('Notifiche attivate.')}
 
 /* ---- avvio ---- */
